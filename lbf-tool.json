@@ -1,0 +1,8 @@
+{
+  "name": "LBF Layout",
+  "exe": "lbflayout",
+  "package": "lbf-layout",
+  "shellextPackage": "",
+  "shellextDll": "",
+  "wingetId": "LBF-Tools.Layout"
+}

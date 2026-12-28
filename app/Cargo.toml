@@ -1,0 +1,29 @@
+[package]
+name = "lbf-layout"
+description = "LBF Layout — restores window positions when monitors change"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "lbflayout"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+lbf-win = { workspace = true }
+lbf-core = { workspace = true }
+lbf-i18n = { workspace = true }
+lbf-ui = { workspace = true }
+lbf-calendar = { workspace = true }
+serde = { workspace = true }
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_Devices_Display", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_System_RemoteDesktop", "Win32_System_SystemInformation", "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+lbf-build = { workspace = true }
