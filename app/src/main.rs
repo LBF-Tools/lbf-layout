@@ -3,7 +3,9 @@
 //! when monitors are connected, disconnected or rearranged.
 #![windows_subsystem = "windows"]
 
+mod guard;
 mod gui;
+mod store;
 mod topology;
 mod wins;
 
