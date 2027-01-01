@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.0 — 2027-01-01
 
 - Display-setup fingerprint (QueryDisplayConfig + monitor device paths), automatic event-driven snapshots per setup.
 - Automatic restore after display change, resume and session reconnect; max/min states, DPI-safe double placement, elevated-window reporting.
