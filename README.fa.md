@@ -15,6 +15,17 @@ LBF Layout جای پنجره‌ها را **برای هر چیدمان نمایش
 
 - نصب لازم نیست: فایل zip را از [Releases](https://github.com/LBF-Tools/lbf-layout/releases) بگیرید، باز کنید و `lbflayout.exe` را اجرا کنید. برنامه هنوز امضا نشده است و ویندوز شاید بار نخست هشدار بدهد.
 
+**حذف برنامه:**
+
+1. روی نماد برنامه در ناحیهٔ اعلان راست‌کلیک کنید، اگر **اجرا همراه با ویندوز** تیک دارد آن را بردارید و سپس **خروج** را بزنید.
+2. پوشهٔ برنامه را پاک کنید.
+3. اگر تنظیمات و داده‌ها را هم نمی‌خواهید، `%APPDATA%\LBF\layout` و `%LOCALAPPDATA%\LBF\layout` را (اگر وجود دارند) پاک کنید.
+
+اگر پرونده‌ای به نام `portable` کنار برنامه باشد، داده‌ها در پوشهٔ `data` همان‌جا هستند. تنظیمات مشترک همهٔ ابزارهای LBF در
+`%APPDATA%\LBF\common.toml` است.
+
+[سیاست امضای کد (Code signing policy)](https://github.com/LBF-Tools/.github/blob/main/CODE_SIGNING.md) · [حریم خصوصی](https://github.com/LBF-Tools/.github/blob/main/PRIVACY.md)
+
 پروانه: MIT
 
 </div>
