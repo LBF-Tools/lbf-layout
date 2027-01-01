@@ -54,6 +54,8 @@ fn read(file: &Path) -> std::io::Result<Data> {
     match std::fs::read(file) {
         Ok(_) => {
             let mut d: Data = cfg::load(file);
+            // Version 0.1.0 saved the name of the built-in display in the language of that time.
+            d.layouts.iter_mut().for_each(|l| l.displays = crate::topology::neutral(&l.displays));
             // Versions before the first release kept the titles themselves.
             d.layouts.iter_mut().flat_map(|l| &mut l.windows).for_each(Entry::hide_title);
             Ok(d)

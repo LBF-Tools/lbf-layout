@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — unreleased
+
+- Fixed: after changing the language, saved layouts still showed the name of the built-in display in the old one. Layouts that are
+  already saved are corrected too.
+
 ## 0.1.0 — 2027-01-01
 
 - Display-setup fingerprint (QueryDisplayConfig + monitor device paths), automatic event-driven snapshots per setup.

@@ -222,7 +222,7 @@ impl App {
         if self.guard.topology() == now.id {
             self.topo = now;
             if let Some(ui) = &self.ui {
-                ui.displays.set_text(&tr_args("displays-now", &[("displays", Arg::from(lbf_i18n::ltr(&self.topo.description)))]));
+                ui.displays.set_text(&tr_args("displays-now", &[("displays", Arg::from(lbf_i18n::ltr(&topology::show(&self.topo.description))))]));
             }
             self.refresh_list();
         }
@@ -252,7 +252,7 @@ impl App {
                 (true, true) => tr("auto-current"),
                 (true, false) => tr("auto-other"),
             };
-            let r = ui.list.push_row(&[&name, &lbf_i18n::ltr(&l.displays), &num(l.windows.len()), &show_time(&l.saved)]);
+            let r = ui.list.push_row(&[&name, &lbf_i18n::ltr(&topology::show(&l.displays)), &num(l.windows.len()), &show_time(&l.saved)]);
             if l.name.is_empty() {
                 ui.list.set_row_color(r, TextColor::Muted);
             }
@@ -339,7 +339,7 @@ impl App {
 impl Handler for App {
     fn on_create(&mut self, w: Win) {
         MAIN.store(w.hwnd.0 as isize, Ordering::Relaxed);
-        let displays = Ctl::label(w, ID_DISPLAYS, &tr_args("displays-now", &[("displays", Arg::from(lbf_i18n::ltr(&self.topo.description)))]));
+        let displays = Ctl::label(w, ID_DISPLAYS, &tr_args("displays-now", &[("displays", Arg::from(lbf_i18n::ltr(&topology::show(&self.topo.description))))]));
         displays.set_font_kind(w.dpi(), lbf_ui::font::FontKind::Bold);
         let list = ListView::create(w, ID_LIST);
         list.set_columns(&[

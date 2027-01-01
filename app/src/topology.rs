@@ -7,7 +7,7 @@ use windows::Win32::Foundation::ERROR_SUCCESS;
 pub struct Topology {
     /// Stable id of this monitor arrangement (hex). Empty: Windows does not tell (no display at all).
     pub id: String,
-    /// Human description, e.g. "LG ULTRAGEAR 1920×1080, Built-in display 2560×1600".
+    /// Human description in no language: "LG ULTRAGEAR 1920×1080, <built-in> 2560×1600". [`show`] makes it readable.
     pub description: String,
 }
 
@@ -15,14 +15,32 @@ pub fn fnv64(s: &str) -> u64 {
     s.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ b as u64).wrapping_mul(0x0100_0000_01b3))
 }
 
-/// "Built-in display 1920×1200". After a Persian name the two numbers would trade places without the mark.
+/// The display of a laptop, in saved layouts.
+const BUILT_IN: &str = "<built-in>";
+/// What versions up to 0.1.0 saved for it, depending on the language at that time.
+const BUILT_IN_OLD: [&str; 2] = ["Built-in display", "نمایشگر داخلی"];
+
 fn size_text(name: &str, w: u32, h: u32) -> String {
-    let size = format!("{w}×{h}");
-    match (name.is_empty(), lbf_i18n::is_rtl()) {
-        (true, _) => size,
-        (false, false) => format!("{name} {size}"),
-        (false, true) => format!("{name} \u{200E}{size}"),
-    }
+    if name.is_empty() { format!("{w}×{h}") } else { format!("{name} {w}×{h}") }
+}
+
+/// The description in no language, also of a layout that an older version saved.
+pub fn neutral(displays: &str) -> String {
+    BUILT_IN_OLD.iter().fold(displays.replace('\u{200E}', ""), |s, old| s.replace(old, BUILT_IN))
+}
+
+/// The description in the language of the program.
+pub fn show(displays: &str) -> String {
+    show_in(displays, &lbf_i18n::tr("built-in-display"), lbf_i18n::is_rtl())
+}
+
+fn show_in(displays: &str, built_in: &str, rtl: bool) -> String {
+    let one = |d: &str| match d.rsplit_once(' ') {
+        // After a Persian name the two numbers would trade places without the mark.
+        Some((name, size)) if rtl => format!("{} \u{200E}{size}", name.replace(BUILT_IN, built_in)),
+        _ => d.replace(BUILT_IN, built_in),
+    };
+    displays.split(", ").map(one).collect::<Vec<_>>().join(", ")
 }
 
 pub fn current() -> Topology {
@@ -51,7 +69,7 @@ pub fn current() -> Topology {
                             | DISPLAYCONFIG_OUTPUT_TECHNOLOGY_UDI_EMBEDDED
                     );
                     if friendly.is_empty() || internal {
-                        friendly = lbf_i18n::tr("built-in-display");
+                        friendly = BUILT_IN.into();
                     }
                     let idx = p.sourceInfo.Anonymous.modeInfoIdx as usize;
                     let (pos, size) = match modes.get(idx) {
@@ -79,4 +97,23 @@ pub fn current() -> Topology {
     entries.sort();
     let key = entries.iter().map(|e| e.0.as_str()).collect::<Vec<_>>().join(";");
     Topology { id: format!("{:016x}", fnv64(&key)), description: entries.iter().map(|e| e.1.as_str()).collect::<Vec<_>>().join(", ") }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn saved_displays_follow_the_language() {
+        let fa = "نمایشگر داخلی";
+        let saved = format!("LG ULTRAGEAR 1920×1080, {}", size_text(BUILT_IN, 2560, 1600));
+        assert_eq!(show_in(&saved, "Built-in display", false), "LG ULTRAGEAR 1920×1080, Built-in display 2560×1600");
+        let persian = format!("LG ULTRAGEAR \u{200E}1920×1080, {fa} \u{200E}2560×1600");
+        assert_eq!(show_in(&saved, fa, true), persian);
+        // What 0.1.0 saved in either language is the same as what is saved now.
+        assert_eq!(neutral("LG ULTRAGEAR 1920×1080, Built-in display 2560×1600"), saved);
+        assert_eq!(neutral(&persian), saved);
+        assert_eq!(neutral(&saved), saved);
+        assert_eq!((show_in("1920×1080", fa, true), show_in("", fa, true)), ("1920×1080".into(), String::new()));
+    }
 }
