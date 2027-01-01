@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 — unreleased
+## 0.1.1 — 2027-01-01
 
 - Fixed: after changing the language, saved layouts still showed the name of the built-in display in the old one. Layouts that are
   already saved are corrected too.
